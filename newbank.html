@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: #f2f3f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .login-card {
+      background: #fff;
+      width: 360px;
+      padding: 28px 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .shield {
+      width: 80px;
+      height: 70px;
+      background: #c8102e;
+      clip-path: polygon(0% 0%,100% 0%,100% 70%,50% 100%,0% 70%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: -20px;
+    }
+
+    .shield span {
+      color: white;
+      font-weight: 900;
+      font-size: 65px;
+      text-transform: lowercase;
+      margin-top: -20px;
+    }
+
+    .bank-text {
+      color: #0b2f6b;
+      font-size: 60px;
+      font-weight: 800;
+    }
+
+    .registered {
+      font-size: 14px;
+      vertical-align: super;
+      margin-left: 4px;
+    }
+
+    .fdic-box {
+      border: 1px solid #cfd6df;
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      gap: 10px;
+      font-size: 12px;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    .fdic-box strong {
+      font-size: 14px;
+      color: #003b71;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #aaa;
+      padding: 8px 0;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .options {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .login-btn {
+      width: 100%;
+      background: #0050b3;
+      color: white;
+      border: none;
+      padding: 14px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      background: white;
+      color: #0050b3;
+      border: 2px solid #0050b3;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    .help-link {
+      text-align: center;
+      color: #0050b3;
+      font-size: 15px;
+      text-decoration: none;
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-card">
+
+    <div class="logo">
+      <div class="shield"><span>us</span></div>
+      <div class="bank-text">bank<span class="registered">®</span></div>
+    </div>
+
+    <div class="fdic-box">
+      <strong>FDIC</strong>
+      <span>FDIC-Insured - Backed by the full faith and credit of the U.S. Government</span>
+    </div>
+
+    <!-- FORM START -->
+    <form onsubmit="return validateLogin()">
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" required>
+      </div>
+
+      <div class="options">
+        <label><input type="checkbox"> Remember me</label>
+        <label><input type="checkbox"> Enable Face ID</label>
+      </div>
+
+      <button type="submit" class="login-btn">Log in</button>
+
+    </form>
+    <!-- FORM END -->
+
+    <button class="secondary-btn">Create a username and password</button>
+    <a href="#" class="help-link">Get Login help</a>
+
+  </div>
+
+  <script>
+    function validateLogin() {
+      const password = document.getElementById("password").value;
+
+      if (password.length < 4) {
+        alert("Incorrect password");
+        location.reload();
+        return false;
+      }
+
+      window.location.href = "welcome.html";
+      return false;
+    }
+  </script>
+
+</body>
+</html>
